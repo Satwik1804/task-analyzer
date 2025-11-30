@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Task Analyzer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Smart Task Analyzer</h1>
+
+    <section class="input-section">
+      <h2>Add a Task</h2>
+      <form id="task-form">
+        <input type="text" id="title" placeholder="Title" required />
+
+        <label>Due Date</label>
+        <input type="date" id="due_date" />
+
+        <label>Estimated Hours</label>
+        <input type="number" id="estimated_hours" step="0.5" min="0" />
+
+        <label>Importance (1–10)</label>
+        <input type="number" id="importance" min="1" max="10" />
+
+        <label>Dependencies (comma separated IDs)</label>
+        <input type="text" id="dependencies" placeholder="e.g. 1,2" />
+
+        <button type="submit">Add Task</button>
+      </form>
+
+      <h3>Current Tasks</h3>
+      <ul id="task-list"></ul>
+
+      <h2>Bulk Input (JSON)</h2>
+      <textarea id="json-input" rows="6" placeholder='[{"id":"1","title":"..."}]'></textarea>
+
+      <label>Strategy</label>
+      <select id="strategy">
+        <option value="smart_balance">Smart Balance</option>
+        <option value="fastest_wins">Fastest Wins</option>
+        <option value="high_impact">High Impact</option>
+        <option value="deadline_driven">Deadline Driven</option>
+      </select>
+
+      <button id="analyze-btn">Analyze Tasks</button>
+    </section>
+
+    <section class="output-section">
+      <h2>Results</h2>
+      <div id="loading" class="hidden">Analyzing...</div>
+      <div id="error" class="error hidden"></div>
+      <ul id="results"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
